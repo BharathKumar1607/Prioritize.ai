@@ -1,0 +1,24 @@
+# ── Render Blueprint Configuration for Prioritize.ai ────────────────────────
+# This file allows Render to auto-configure the build and start commands
+# when you connect your Git repository.
+# See: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: prioritize-ai
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Defaulting to mock mode so the demo works instantly without secrets.
+      # Update GEMINI_API_KEY with your real API key in the Render Dashboard!
+      - key: GEMINI_API_KEY
+        value: mock
+      - key: FIREBASE_CREDENTIALS_PATH
+        value: mock
+      - key: FIREBASE_PROJECT_ID
+        value: prioritize-ai-mock
+      - key: MAX_AUDIO_SIZE_MB
+        value: 10
+      - key: PYTHON_VERSION
+        value: 3.11.0

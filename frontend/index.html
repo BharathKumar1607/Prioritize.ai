@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prioritize.ai - AI-powered civic tech platform helping Members of Parliament consolidate and rank citizen development requests.">
+    <title>Prioritize.ai | MP Development Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+    <!-- ── Header ──────────────────────────────────────────────────────── -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">Prioritize<span>.ai</span></div>
+            </a>
+            <div class="header-meta">
+                <div class="header-badge">
+                    <span class="dot"></span>
+                    <span id="mode-label">Live</span>
+                </div>
+                <div class="header-stats">
+                    <strong id="total-requests">0</strong> requests &middot;
+                    <strong id="total-groups">0</strong> groups
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── Main Split Layout ───────────────────────────────────────────── -->
+    <main class="main-container">
+
+        <!-- ── LEFT: Priority List ─────────────────────────────────────── -->
+        <section class="priorities-panel" id="priorities-panel">
+            <h2 class="section-title">
+                <span class="icon">&#x1F3AF;</span>
+                Top Priorities for Today
+            </h2>
+            <p class="section-subtitle">
+                Grouped by location &amp; category &middot; Ranked by Impact Score
+            </p>
+
+            <div class="priority-list" id="priority-list">
+                <!-- Skeleton loading state -->
+                <div class="skeleton-card">
+                    <div class="skeleton-line w-40"></div>
+                    <div class="skeleton-line w-80"></div>
+                    <div class="skeleton-line w-60"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-line w-60"></div>
+                    <div class="skeleton-line w-80"></div>
+                    <div class="skeleton-line w-40"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-line w-40"></div>
+                    <div class="skeleton-line w-60"></div>
+                    <div class="skeleton-line w-80"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── RIGHT: Submission Form ──────────────────────────────────── -->
+        <aside class="submit-panel">
+            <h2 class="section-title">
+                <span class="icon">&#x1F4DD;</span>
+                New Request
+            </h2>
+            <p class="section-subtitle">Submit a citizen development request</p>
+
+            <div class="submit-card">
+                <!-- Input Type Toggle -->
+                <div class="input-toggle">
+                    <button class="toggle-btn active" data-mode="text" id="btn-text-mode">
+                        &#x270D;&#xFE0F; Text
+                    </button>
+                    <button class="toggle-btn" data-mode="audio" id="btn-audio-mode">
+                        &#x1F3A4; Audio
+                    </button>
+                </div>
+
+                <!-- Text Input -->
+                <div class="form-group" id="text-input-group">
+                    <label class="form-label" for="request-text">Citizen's Request</label>
+                    <textarea
+                        class="form-textarea"
+                        id="request-text"
+                        placeholder="e.g., Our village Rampur has no clean drinking water. The borewell broke 3 months ago and 200 families are affected..."
+                        maxlength="5000"
+                    ></textarea>
+                    <div class="char-count"><span id="char-count">0</span> / 5000</div>
+                </div>
+
+                <!-- Audio Input -->
+                <div class="form-group hidden" id="audio-input-group">
+                    <label class="form-label">Audio Recording</label>
+                    <div class="dropzone" id="dropzone">
+                        <div class="dropzone-icon">&#x1F3B5;</div>
+                        <div class="dropzone-text">Drop audio file here or click to browse</div>
+                        <div class="dropzone-hint">WAV, MP3, OGG, WebM &middot; Max 10 MB</div>
+                    </div>
+                    <input type="file" id="audio-file-input" accept="audio/*" class="hidden">
+                    <div class="file-preview hidden" id="file-preview">
+                        <span>&#x1F4C4;</span>
+                        <span id="file-name">filename.wav</span>
+                        <span id="file-size" style="color: var(--text-muted);">(1.2 MB)</span>
+                        <button class="remove-file" id="remove-file" title="Remove file">&times;</button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="btn-submit" id="btn-submit">
+                    <span class="btn-label">Analyze &amp; Submit</span>
+                </button>
+
+                <!-- Result display (shown after successful submission) -->
+                <div class="hidden" id="result-container"></div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- ── Toast Container ─────────────────────────────────────────────── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
